@@ -1,0 +1,73 @@
+﻿@model IEnumerable<WebApplication1.Models.LoginModel>
+
+@{
+    ViewBag.Title = "Read";
+}
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: separate; /* important for rounded corners */
+        border-spacing: 0;
+        border: 1px solid #ccc;
+        border-collapse: collapse;
+    }
+
+    th {
+        background-color: #f2f2f2;
+        padding: 10px;
+        font-weight: bold;
+        /* Thick header border */
+        border: 3px solid black;
+    }
+
+        /* Rounded top corners on header */
+        th:first-child {
+            border-top-left-radius: 12px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+    td {
+        padding: 8px;
+        border: 1px solid #ccc;
+    }
+</style>
+
+<h2>All Users Details</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+<table>
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.UserId)</th>
+        <th>@Html.DisplayNameFor(model => model.UserName)</th>
+        <th>@Html.DisplayNameFor(model => model.Password)</th>
+        <th>@Html.DisplayNameFor(model => model.Email)</th>
+        <th>@Html.Label("Update")</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.UserId)</td>
+            <td>@Html.DisplayFor(modelItem => item.UserName)</td>
+            <td>@Html.DisplayFor(modelItem => item.Password)</td>
+            <td>@Html.DisplayFor(modelItem => item.Email)</td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id = item.UserId }) |
+                @Html.ActionLink("Delete", "Delete", new { id = item.UserId },
+                    new { onclick = "return confirm('Are sure wants to delete?')" })
+            </td>
+        </tr>
+    }
+</table>
+
+<div>
+    @Html.ActionLink("Logout", "Logout", "Login", null, new { @class = "btn btn-danger" })
+
+</div>

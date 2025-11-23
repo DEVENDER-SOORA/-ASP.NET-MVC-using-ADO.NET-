@@ -1,0 +1,61 @@
+﻿@model WebApplication1.Models.LoginModel
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2 >Create</h2>
+
+@using (Html.BeginForm())
+{
+    <div>
+        <!-- Center form -->
+        <!-- UserId -->
+        <div class="form-group">
+            @Html.LabelFor(e => e.UserId, new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.EditorFor(e => e.UserId, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(e => e.UserId)
+            </div>
+        </div>
+
+        <!-- UserName -->
+        <div class="form-group">
+            @Html.LabelFor(e => e.UserName, new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.EditorFor(e => e.UserName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(e => e.UserName)
+            </div>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group">
+            @Html.LabelFor(e => e.Password, new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.EditorFor(e => e.Password, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(e => e.Password)
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+            @Html.LabelFor(e => e.Email, new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.EditorFor(e => e.Email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(e => e.Email)
+            </div>
+        </div>
+        <br />
+        <!-- Submit -->
+        <div class="form-group">
+            <div class="col-md-offset-4 col-md-8">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </div>
+
+        <div>
+            @Html.ActionLink("Back to List", "Read")
+        </div>
+
+
+    </div>
+}
